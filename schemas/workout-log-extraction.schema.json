@@ -1,0 +1,525 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Workout Log Extraction Result",
+  "description": "Normalized, reviewable extraction of training sessions from unstructured workout notes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sessions",
+    "body_measurements",
+    "goals",
+    "review_items"
+  ],
+  "properties": {
+    "sessions": {
+      "type": "array",
+      "description": "Workout sessions in source order. A page break alone does not start a new session.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_order",
+          "date",
+          "date_text",
+          "session_label",
+          "status",
+          "notes",
+          "strength_exercises",
+          "cardio"
+        ],
+        "properties": {
+          "source_order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "YYYY-MM-DD only when the year is supported by the source or an explicit import rule."
+          },
+          "date_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Date wording as written, including partial dates such as Sep 4."
+          },
+          "session_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Workout label such as upper 2, lower, arms, or cardio."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "partial",
+              "planned",
+              "skipped",
+              "unknown"
+            ]
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "strength_exercises": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "exercise_name",
+                "status",
+                "notes",
+                "sets"
+              ],
+              "properties": {
+                "exercise_name": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Canonical exercise name only; null when the source is too ambiguous to normalize safely."
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "completed",
+                    "partial",
+                    "planned",
+                    "skipped",
+                    "unknown"
+                  ]
+                },
+                "notes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "sets": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "load_value",
+                      "load_unit",
+                      "load_unit_source",
+                      "load_description",
+                      "reps_value",
+                      "reps_min",
+                      "reps_max",
+                      "reps_approximate",
+                      "set_type",
+                      "modifiers",
+                      "raw_text"
+                    ],
+                    "properties": {
+                      "load_value": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Numeric load when stated as a weight. Do not convert plate or machine-stack descriptions."
+                      },
+                      "load_unit": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "lb",
+                              "kg"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "load_unit_source": {
+                        "type": "string",
+                        "enum": [
+                          "explicit",
+                          "inferred",
+                          "unknown"
+                        ]
+                      },
+                      "load_description": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Non-numeric load wording such as empty bar, 3 plates each side, or full stack."
+                      },
+                      "reps_value": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Exact or explicitly written decimal rep count."
+                      },
+                      "reps_min": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Lower bound when the source explicitly gives a rep range."
+                      },
+                      "reps_max": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Upper bound when the source explicitly gives a rep range."
+                      },
+                      "reps_approximate": {
+                        "type": "boolean"
+                      },
+                      "set_type": {
+                        "type": "string",
+                        "enum": [
+                          "warmup",
+                          "working",
+                          "backoff",
+                          "drop",
+                          "unknown"
+                        ]
+                      },
+                      "modifiers": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "description": "Explicit technique or effort notes, such as pause, dead hang, failure, or rest-pause."
+                        }
+                      },
+                      "raw_text": {
+                        "type": "string",
+                        "description": "Original workout-related set line for review."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "cardio": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "activity_name",
+                "status",
+                "duration_minutes",
+                "calories",
+                "distance_value",
+                "distance_unit",
+                "notes",
+                "raw_text"
+              ],
+              "properties": {
+                "activity_name": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "completed",
+                    "partial",
+                    "planned",
+                    "skipped",
+                    "unknown"
+                  ]
+                },
+                "duration_minutes": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "calories": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "distance_value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "distance_unit": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "notes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "raw_text": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "body_measurements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "measurement_name",
+          "date",
+          "date_text",
+          "value",
+          "unit",
+          "raw_text"
+        ],
+        "properties": {
+          "measurement_name": {
+            "type": "string",
+            "description": "For example, body weight."
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "date_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "raw_text": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "goals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "goal_text",
+          "metric_name",
+          "target_value",
+          "unit",
+          "date",
+          "date_text",
+          "raw_text"
+        ],
+        "properties": {
+          "goal_text": {
+            "type": "string"
+          },
+          "metric_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "target_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "date_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "raw_text": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "review_items": {
+      "type": "array",
+      "description": "Workout-related ambiguities for a person to review. Never include unrelated administrative text.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_order",
+          "field",
+          "source_text",
+          "reason"
+        ],
+        "properties": {
+          "source_order": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "field": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_text": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

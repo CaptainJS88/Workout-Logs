@@ -1,0 +1,426 @@
+{
+  "description": "Synthetic examples only. These are not copied from personal workout logs.",
+  "cases": [
+    {
+      "name": "multiple_sessions_page_continuation_drop_set_and_cardio",
+      "input_text": "Sep 4 upper 2\nDB shoulder press\n20 warmup\n45 by 10\n[PAGE BREAK]\n45 by 8\n45 by 5, drop to 30\nBike 250 calories\nSep 6 lower 1\nSquats\nempty bar warmup\n135 by 5\nLeg press\n3 plates each side by 8\nReminder: renew library card.",
+      "expected_output": {
+        "sessions": [
+          {
+            "source_order": 1,
+            "date": null,
+            "date_text": "Sep 4",
+            "session_label": "upper 2",
+            "status": "completed",
+            "notes": [],
+            "strength_exercises": [
+              {
+                "exercise_name": "Dumbbell shoulder press",
+                "status": "completed",
+                "notes": [],
+                "sets": [
+                  {
+                    "load_value": 20,
+                    "load_unit": "lb",
+                    "load_unit_source": "inferred",
+                    "load_description": null,
+                    "reps_value": null,
+                    "reps_min": null,
+                    "reps_max": null,
+                    "reps_approximate": false,
+                    "set_type": "warmup",
+                    "modifiers": [],
+                    "raw_text": "20 warmup"
+                  },
+                  {
+                    "load_value": 45,
+                    "load_unit": "lb",
+                    "load_unit_source": "inferred",
+                    "load_description": null,
+                    "reps_value": 10,
+                    "reps_min": null,
+                    "reps_max": null,
+                    "reps_approximate": false,
+                    "set_type": "working",
+                    "modifiers": [],
+                    "raw_text": "45 by 10"
+                  },
+                  {
+                    "load_value": 45,
+                    "load_unit": "lb",
+                    "load_unit_source": "inferred",
+                    "load_description": null,
+                    "reps_value": 8,
+                    "reps_min": null,
+                    "reps_max": null,
+                    "reps_approximate": false,
+                    "set_type": "working",
+                    "modifiers": [],
+                    "raw_text": "45 by 8"
+                  },
+                  {
+                    "load_value": 45,
+                    "load_unit": "lb",
+                    "load_unit_source": "inferred",
+                    "load_description": null,
+                    "reps_value": 5,
+                    "reps_min": null,
+                    "reps_max": null,
+                    "reps_approximate": false,
+                    "set_type": "working",
+                    "modifiers": [
+                      "followed by a drop to 30 lb"
+                    ],
+                    "raw_text": "45 by 5, drop to 30"
+                  },
+                  {
+                    "load_value": 30,
+                    "load_unit": "lb",
+                    "load_unit_source": "inferred",
+                    "load_description": null,
+                    "reps_value": null,
+                    "reps_min": null,
+                    "reps_max": null,
+                    "reps_approximate": false,
+                    "set_type": "drop",
+                    "modifiers": [],
+                    "raw_text": "45 by 5, drop to 30"
+                  }
+                ]
+              }
+            ],
+            "cardio": [
+              {
+                "activity_name": "Bike",
+                "status": "completed",
+                "duration_minutes": null,
+                "calories": 250,
+                "distance_value": null,
+                "distance_unit": null,
+                "notes": [],
+                "raw_text": "Bike 250 calories"
+              }
+            ]
+          },
+          {
+            "source_order": 2,
+            "date": null,
+            "date_text": "Sep 6",
+            "session_label": "lower 1",
+            "status": "completed",
+            "notes": [],
+            "strength_exercises": [
+              {
+                "exercise_name": "Squat",
+                "status": "completed",
+                "notes": [],
+                "sets": [
+                  {
+                    "load_value": null,
+                    "load_unit": null,
+                    "load_unit_source": "unknown",
+                    "load_description": "empty bar",
+                    "reps_value": null,
+                    "reps_min": null,
+                    "reps_max": null,
+                    "reps_approximate": false,
+                    "set_type": "warmup",
+                    "modifiers": [],
+                    "raw_text": "empty bar warmup"
+                  },
+                  {
+                    "load_value": 135,
+                    "load_unit": "lb",
+                    "load_unit_source": "inferred",
+                    "load_description": null,
+                    "reps_value": 5,
+                    "reps_min": null,
+                    "reps_max": null,
+                    "reps_approximate": false,
+                    "set_type": "working",
+                    "modifiers": [],
+                    "raw_text": "135 by 5"
+                  }
+                ]
+              },
+              {
+                "exercise_name": "Leg press",
+                "status": "completed",
+                "notes": [],
+                "sets": [
+                  {
+                    "load_value": null,
+                    "load_unit": null,
+                    "load_unit_source": "unknown",
+                    "load_description": "3 plates each side",
+                    "reps_value": 8,
+                    "reps_min": null,
+                    "reps_max": null,
+                    "reps_approximate": false,
+                    "set_type": "working",
+                    "modifiers": [],
+                    "raw_text": "3 plates each side by 8"
+                  }
+                ]
+              }
+            ],
+            "cardio": []
+          }
+        ],
+        "body_measurements": [],
+        "goals": [],
+        "review_items": [
+          {
+            "source_order": 1,
+            "field": "strength_exercises[0].sets[4].reps_value",
+            "source_text": "45 by 5, drop to 30",
+            "reason": "The drop-set load is stated, but its reps are not."
+          }
+        ]
+      }
+    },
+    {
+      "name": "rep_range_decimal_body_measurement_goal_and_ambiguous_plus",
+      "input_text": "Oct 2 check-in: body weight 79 kg; target 76 kg.\nOct 2 lower\nSquats\n185 by 5\n185 by 7 to 8\nLeg extension\n210 by 7.5\nCable row\n90 by 8 plus 2",
+      "expected_output": {
+        "sessions": [
+          {
+            "source_order": 1,
+            "date": null,
+            "date_text": "Oct 2",
+            "session_label": "lower",
+            "status": "completed",
+            "notes": [],
+            "strength_exercises": [
+              {
+                "exercise_name": "Squat",
+                "status": "completed",
+                "notes": [],
+                "sets": [
+                  {
+                    "load_value": 185,
+                    "load_unit": "lb",
+                    "load_unit_source": "inferred",
+                    "load_description": null,
+                    "reps_value": 5,
+                    "reps_min": null,
+                    "reps_max": null,
+                    "reps_approximate": false,
+                    "set_type": "working",
+                    "modifiers": [],
+                    "raw_text": "185 by 5"
+                  },
+                  {
+                    "load_value": 185,
+                    "load_unit": "lb",
+                    "load_unit_source": "inferred",
+                    "load_description": null,
+                    "reps_value": null,
+                    "reps_min": 7,
+                    "reps_max": 8,
+                    "reps_approximate": true,
+                    "set_type": "working",
+                    "modifiers": [],
+                    "raw_text": "185 by 7 to 8"
+                  }
+                ]
+              },
+              {
+                "exercise_name": "Leg extension",
+                "status": "completed",
+                "notes": [],
+                "sets": [
+                  {
+                    "load_value": 210,
+                    "load_unit": "lb",
+                    "load_unit_source": "inferred",
+                    "load_description": null,
+                    "reps_value": 7.5,
+                    "reps_min": null,
+                    "reps_max": null,
+                    "reps_approximate": false,
+                    "set_type": "working",
+                    "modifiers": [],
+                    "raw_text": "210 by 7.5"
+                  }
+                ]
+              },
+              {
+                "exercise_name": "Cable row",
+                "status": "completed",
+                "notes": [],
+                "sets": [
+                  {
+                    "load_value": 90,
+                    "load_unit": "lb",
+                    "load_unit_source": "inferred",
+                    "load_description": null,
+                    "reps_value": 8,
+                    "reps_min": null,
+                    "reps_max": null,
+                    "reps_approximate": false,
+                    "set_type": "working",
+                    "modifiers": [
+                      "+2 additional reps noted; type unclear"
+                    ],
+                    "raw_text": "90 by 8 plus 2"
+                  }
+                ]
+              }
+            ],
+            "cardio": []
+          }
+        ],
+        "body_measurements": [
+          {
+            "measurement_name": "body weight",
+            "date": null,
+            "date_text": "Oct 2",
+            "value": 79,
+            "unit": "kg",
+            "raw_text": "body weight 79 kg"
+          }
+        ],
+        "goals": [
+          {
+            "goal_text": "Target body weight: 76 kg",
+            "metric_name": "body weight",
+            "target_value": 76,
+            "unit": "kg",
+            "date": null,
+            "date_text": "Oct 2",
+            "raw_text": "target 76 kg"
+          }
+        ],
+        "review_items": [
+          {
+            "source_order": 1,
+            "field": "strength_exercises[2].sets[0].modifiers",
+            "source_text": "90 by 8 plus 2",
+            "reason": "The extra reps are mentioned, but the notation does not identify whether they are partial, forced, or rest-pause reps."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partial_planned_and_skipped_sessions",
+      "input_text": "Nov 15 lower\nSquats\n225 by 3\nSkipping remaining squats; knee felt odd.\nCalf raise\n100 by 12\n100 by 10\nNov 16 planned quick upper push (not performed)\nIncline bench press 135 by 6\nNov 18 lower - skipped",
+      "expected_output": {
+        "sessions": [
+          {
+            "source_order": 1,
+            "date": null,
+            "date_text": "Nov 15",
+            "session_label": "lower",
+            "status": "partial",
+            "notes": [
+              "Stopped the squat work early; knee felt odd."
+            ],
+            "strength_exercises": [
+              {
+                "exercise_name": "Squat",
+                "status": "partial",
+                "notes": [
+                  "Remaining squat work was skipped."
+                ],
+                "sets": [
+                  {
+                    "load_value": 225,
+                    "load_unit": "lb",
+                    "load_unit_source": "inferred",
+                    "load_description": null,
+                    "reps_value": 3,
+                    "reps_min": null,
+                    "reps_max": null,
+                    "reps_approximate": false,
+                    "set_type": "working",
+                    "modifiers": [],
+                    "raw_text": "225 by 3"
+                  }
+                ]
+              },
+              {
+                "exercise_name": "Calf raise",
+                "status": "completed",
+                "notes": [],
+                "sets": [
+                  {
+                    "load_value": 100,
+                    "load_unit": "lb",
+                    "load_unit_source": "inferred",
+                    "load_description": null,
+                    "reps_value": 12,
+                    "reps_min": null,
+                    "reps_max": null,
+                    "reps_approximate": false,
+                    "set_type": "working",
+                    "modifiers": [],
+                    "raw_text": "100 by 12"
+                  },
+                  {
+                    "load_value": 100,
+                    "load_unit": "lb",
+                    "load_unit_source": "inferred",
+                    "load_description": null,
+                    "reps_value": 10,
+                    "reps_min": null,
+                    "reps_max": null,
+                    "reps_approximate": false,
+                    "set_type": "working",
+                    "modifiers": [],
+                    "raw_text": "100 by 10"
+                  }
+                ]
+              }
+            ],
+            "cardio": []
+          },
+          {
+            "source_order": 2,
+            "date": null,
+            "date_text": "Nov 16",
+            "session_label": "quick upper push",
+            "status": "planned",
+            "notes": [],
+            "strength_exercises": [
+              {
+                "exercise_name": "Incline bench press",
+                "status": "planned",
+                "notes": [],
+                "sets": [
+                  {
+                    "load_value": 135,
+                    "load_unit": "lb",
+                    "load_unit_source": "inferred",
+                    "load_description": null,
+                    "reps_value": 6,
+                    "reps_min": null,
+                    "reps_max": null,
+                    "reps_approximate": false,
+                    "set_type": "working",
+                    "modifiers": [],
+                    "raw_text": "Incline bench press 135 by 6"
+                  }
+                ]
+              }
+            ],
+            "cardio": []
+          },
+          {
+            "source_order": 3,
+            "date": null,
+            "date_text": "Nov 18",
+            "session_label": "lower",
+            "status": "skipped",
+            "notes": [],
+            "strength_exercises": [],
+            "cardio": []
+          }
+        ],
+        "body_measurements": [],
+        "goals": [],
+        "review_items": []
+      }
+    }
+  ]
+}
